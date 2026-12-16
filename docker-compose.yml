@@ -1,0 +1,10 @@
+services:
+  ocboserver-1:
+    container_name: ocboserver-1
+    image: ocboserver-1:latest
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: Dockerfile
+    network_mode: host
+
