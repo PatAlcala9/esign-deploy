@@ -1,0 +1,26 @@
+set quiet
+
+update:
+  echo updating dependencies
+  go get -u
+  echo all dependencies updated
+
+run:
+  air go run main.go
+
+dock:
+  ./tools/generate-docker-backend && docker compose --env-file .env up -d 
+
+pod:
+  podman-compose --env-file .env up -d 
+
+build name:
+  echo building {{ name }}
+  go mod tidy && GOOS=linux GOARCH=amd64 GOAMD64=v3 go build -pgo=auto -ldflags="-s -w" -o bin/{{ name }} main.go
+  echo {{ name }} has been created on bin folder
+
+alias u := update
+alias r := run
+alias b := build
+alias d := dock
+alias p := pod

@@ -1,0 +1,10 @@
+{
+  "container": {
+    "name": "ocboserver",
+    "go_version": "1.27.5-alpine",
+    "os": "linux",
+    "arch": "amd64",
+    "arch_version": "v3",
+    "port": 4000
+  }
+}

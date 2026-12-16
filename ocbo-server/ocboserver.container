@@ -1,0 +1,13 @@
+[Unit]
+Description=OCBO Server
+
+[Container]
+ContainerName=ocboserver
+Image=localhost/ocboserver:latest
+PublishPort=4000:4000
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=multi-user.target default.target⏎ 
